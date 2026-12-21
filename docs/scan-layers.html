@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'">
+<title>Сколько кабеля в одной линии?</title>
+<style>
+*{box-sizing:border-box}body{background:#f1f1eb;color:#172e32;margin:0;font:16px/1.48 system-ui,sans-serif}main{max-width:1100px;margin:auto;padding:34px 5vw}header{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;letter-spacing:.09em;text-transform:uppercase;font:bold 12px monospace;color:#39605b}
+h1{font-size:clamp(28px,4vw,46px);line-height:1.12;letter-spacing:-.04em;margin:26px 0 10px}p{margin:0 0 17px}section{background:white;border:1px solid #d0d9d2;border-radius:12px;overflow:hidden}nav{padding:14px;display:flex;gap:7px;flex-wrap:wrap}button{background:#eff2ef;color:#2c4746;border:none;font:600 14px system-ui;padding:10px 13px;border-radius:6px;cursor:pointer}button[aria-pressed=true]{background:#154b47;color:white}button:focus-visible,input:focus-visible{outline:3px solid #ffb866}
+svg{display:block;width:100%;font:600 17px system-ui}svg text{fill:#192e36;paint-order:stroke;stroke:#fff;stroke-width:6;stroke-linejoin:round}svg .small{font-size:15px;font-weight:500}#base{stroke:#adb8b5;fill:none;stroke-width:5}#existing{stroke:#87848a;stroke-dasharray:10 7;stroke-width:3}#plan{fill:none;stroke:#141b24;stroke-width:3.5}#routes path{stroke-width:5;fill:none;stroke-linejoin:round}.quiet{opacity:.19}.hide{display:none}
+article{padding:18px 22px;background:#163e3d;color:white;min-height:98px}article strong{color:#f4cc81}label{cursor:pointer;display:flex;align-items:center;gap:10px;background:#e6ece7;padding:14px 19px}input{width:20px;height:20px;accent-color:#154b47}
+footer{margin-top:18px;color:#405458;font-size:14px}.scroll{overflow:auto}@media(max-width:650px){main{padding:24px 12px}svg{min-width:620px}}@media print{button:not([aria-pressed=true]){display:none}article,article strong{background:white;color:black}}
+</style>
+<main><header><span>Практикум · разбор по слоям</span><span>Вымышленный пример · без масштаба</span></header>
+<h1>Сколько кабеля в одной линии?</h1>
+<p>От шкафа до развилки восемь метров. Сколько здесь кабеля? Открывай слои по очереди.</p>
+<noscript>Для переключения слоёв нужен JavaScript. <a href="DRAWING_LAYERS.md">Открыть расчёт в тексте</a>.</noscript>
+<section>
+<nav aria-label="Слои"></nav>
+<div class="scroll"><svg viewBox="0 0 840 380" role="img" aria-label="От шкафа до развилки восемь метров. Дальше до А три метра, до Б пять.">
+<defs><pattern id="s" width="20" height="20" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r="1" fill="#dce3de"/></pattern></defs>
+<path fill="url(#s)" d="M0 0H840V380H0Z"/>
+<g id="base"><path d="M42 36H798V332H604M549 332H42ZM394 36V132M394 208V332M581 36V76M581 138V251M581 302V332M581 178H798"/><path stroke-width="1.5" d="M394 208H318A76 76 0 0 1 394 132M549 332V277A55 55 0 0 1 604 332"/></g>
+<g id="existing"><path d="M288 54V308"/></g>
+<g id="tray" class="hide"><path d="M158 170H466" stroke="#eeb954" stroke-width="29"/><text x="313" y="128" text-anchor="middle">Общий лоток · 8 м</text></g>
+<g id="plan"><path d="M158 170H466V100H680M466 170V277H680"/></g>
+<g id="routes" class="hide"><path stroke="#1476ac" d="M158 164H460V100H680"/><path stroke="#bd4834" d="M158 176H472V277H680"/></g>
+<g fill="#fff" stroke="#283f40" stroke-width="3"><rect x="71" y="143" width="87" height="54"/><rect x="680" y="85" width="67" height="30"/><rect x="680" y="262" width="67" height="30"/></g>
+<text x="114" y="176" text-anchor="middle">Шкаф</text><text x="713" y="106" text-anchor="middle">А</text><text x="713" y="283" text-anchor="middle">Б</text>
+<g id="dimensions"><text x="570" y="83" text-anchor="middle">А · ещё 3 м</text><text x="570" y="257" text-anchor="middle">Б · ещё 5 м</text><text x="315" y="212" text-anchor="middle">8 м по плану</text></g>
+<g id="drops" class="hide"><text x="716" y="146" text-anchor="middle" class="small">↓ ещё 2 м</text><text x="716" y="314" text-anchor="middle" class="small">↓ ещё 1 м</text></g>
+<g id="cross" class="hide"><circle cx="288" cy="170" r="21" fill="none" stroke="#b7452d" stroke-width="2"/><path d="M269 180L208 247H122" fill="none" stroke="#b7452d"/><text x="82" y="273" class="small">Пересечение без узла</text></g>
+<text id="legend" x="290" y="359" class="small hide" text-anchor="middle">Пунктир · существующая сеть</text>
+</svg></div>
+<label><input id="known" type="checkbox" checked>Учитывать данные разреза о спусках к А и Б</label>
+<article aria-live="polite"></article>
+</section>
+<footer>В этом примере длины по плану даны без спусков. Других участков нет. Запас, отходы и условия закупки неизвестны. Пиксели на схеме в метры не переводим.</footer>
+</main>
+<script>
+const el=id=>document.getElementById(id), known=el('known'), bar=document.querySelector('nav');
+let active=0;
+const steps=['1 · План','2 · Фон и связи','3 · Лоток','4 · Кабели','5 · Сверка'];
+steps.forEach((s,i)=>{let b=document.createElement('button');b.textContent=s;b.onclick=()=>{active=i;render()};bar.append(b)});
+function show(id,yes){el(id).classList.toggle('hide',!yes)}
+function render(){
+ const i=active,d=known.checked;
+ [...bar.children].forEach((b,j)=>b.setAttribute('aria-pressed',String(i===j)));
+ show('legend',i>=1);show('tray',i>=2);show('plan',i<3);show('routes',i>=3);show('cross',i===1);show('drops',i===4&&d);show('dimensions',i!==2);
+ el('base').classList.toggle('quiet',i>=2);el('existing').classList.toggle('quiet',i>=2);
+ document.querySelector('article').innerHTML=[
+ '<strong>Одна черта до развилки.</strong> Сколько кабелей идёт от шкафа, пока неизвестно. Для этого нужна схема соединений или журнал кабелей.',
+ '<strong>Линии пересеклись.</strong> По легенде серая сеть уже существует. Схема соединений подтверждает, что подключения здесь нет. Распознавание пересечения само по себе не повод добавлять монтажный узел.',
+ '<strong>Лоток · 8 м.</strong> По условию лоток один и заканчивается на развилке. Для креплений ещё нужен способ монтажа.',
+ '<strong>По плану · 24 м кабеля.</strong> Схема соединений подтверждает два отдельных кабеля. А проходит 8 + 3 = 11 м, Б проходит 8 + 5 = 13 м. Общий путь попал в расчёт дважды, по одному разу на кабель.',
+ d?'<strong>Длина кабелей со спусками · 27 м.</strong> А проходит 11 + 2 = 13 м, Б проходит 13 + 1 = 14 м. Лоток остался 8 м. Количество к закупке пока неизвестно. Сними галочку и посмотри, что можно утверждать без разреза.':'<strong>Известно только 24 м по плану.</strong> Высоты спусков не заданы. Итоговую длину и закупку оставляем пустыми. Запрос проектировщику — подтвердить длины спусков к обоим подключениям.'
+ ][i];
+}
+known.onchange=()=>{active=4;render()};render()
+</script></html>
